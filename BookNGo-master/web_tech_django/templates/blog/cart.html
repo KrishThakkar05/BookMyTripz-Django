@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Shopping Cart - BookMyTripz{% endblock %}
+{% block content %}
+<!-- Cart Content -->
+<div class="container mb-5">
+    {% if tour_items or hotel_items %}
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Tour Items -->
+                {% if tour_items %}
+                <div class="card border-0 shadow-lg mb-4">
+                    <div class="card-header bg-primary text-white fw-bold"><i class="fas fa-map-marked-alt me-2"></i>Your Tour Bookings</div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Tour</th>
+                                        <th>Date</th>
+                                        <th>Travellers</th>
+                                        <th>Price (₹)</th>
+                                        <th>Remove</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in tour_items %}
+                                    <tr>
+                                        <td>{{ item.tour.name }}</td>
+                                        <td>{{ item.tourDate|date:'M d, Y' }}</td>
+                                        <td>{{ item.tourTravellers }}</td>
+                                        <td>{{ item.total_price }}</td>
+                                        <td>
+                                            <form method="post" action="{% url 'blog:remove_from_cart' 'tour' item.id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                <!-- Hotel Items -->
+                {% if hotel_items %}
+                <div class="card border-0 shadow-lg mb-4">
+                    <div class="card-header bg-success text-white fw-bold"><i class="fas fa-bed me-2"></i>Your Hotel Bookings</div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Hotel</th>
+                                        <th>City</th>
+                                        <th>Stars</th>
+                                        <th>Price (₹)</th>
+                                        <th>Remove</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in hotel_items %}
+                                    <tr>
+                                        <td>{{ item.hotel.name }}</td>
+                                        <td>{{ item.hotel.city }}</td>
+                                        <td>{{ item.hotel.stars }}</td>
+                                        <td>{{ item.price }}</td>
+                                        <td>
+                                            <form method="post" action="{% url 'blog:remove_from_cart' 'hotel' item.id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <!-- Cart Summary -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body">
+                        <h4 class="fw-bold mb-3"><i class="fas fa-receipt me-2"></i>Summary</h4>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Total Tours</span>
+                                <span class="fw-bold">{{ tour_items|length }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Total Hotels</span>
+                                <span class="fw-bold">{{ hotel_items|length }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Grand Total</span>
+                                <span class="fw-bold text-primary">₹{{ total_amount }}</span>
+                            </li>
+                        </ul>
+                        <a href="{% url 'blog:checkout' %}" class="btn btn-primary btn-lg w-100"><i class="fas fa-credit-card me-1"></i>Proceed to Checkout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">Your cart is empty. Start booking your next adventure!</div>
+    {% endif %}
+</div>
+<!-- Animation CSS (Animate.css CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %} 

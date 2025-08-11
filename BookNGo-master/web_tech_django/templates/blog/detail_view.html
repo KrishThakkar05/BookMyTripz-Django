@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tour Details - BookMyTripz{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card mb-4 border-0 shadow-lg">
+                <div class="card__img">
+                    <img src="{{ tour.image.url }}" class="img-fluid rounded-top" alt="{{ tour.name }}">
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title title fw-bold mb-3 text-primary">{{ tour.name }}</h2>
+                    <p class="card-text mb-3">{{ tour.description }}</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item"><strong>Duration:</strong> {{ tour.duration }} days</li>
+                        <li class="list-group-item"><strong>Start Date:</strong> {{ tour.started|date:'F d, Y' }}</li>
+                        <li class="list-group-item"><strong>Price:</strong> ₹{{ tour.price }}</li>
+                    </ul>
+                    <form method="post" action="{% url 'blog:add_to_cart' tour.id %}">
+                        {% csrf_token %}
+                        <div class="row g-3 align-items-end mb-3">
+                            <div class="col-md-4">
+                                <label for="tourTravellers" class="form-label fw-bold">Travellers</label>
+                                <input type="number" name="tourTravellers" id="tourTravellers" value="1" min="1" class="form-control">
+                            </div>
+                            <div class="col-md-5">
+                                <label for="tourDate" class="form-label fw-bold">Date</label>
+                                <input type="date" name="tourDate" id="tourDate" class="form-control" required>
+                            </div>
+                            <div class="col-md-3 d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-shopping-cart me-1"></i>Book This Tour</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Animation CSS (Animate.css CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %} 

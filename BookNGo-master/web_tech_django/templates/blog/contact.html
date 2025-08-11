@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contact Us - BookMyTripz{% endblock %}
+{% block content %}
+
+<!-- Contact Form Section -->
+<div class="container mb-5">
+    <div class="row justify-content-center align-items-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg contact-card p-4">
+                <div class="card-body p-4">
+                    <h2 class="mb-4 text-center text-primary"><i class="fas fa-envelope me-2"></i>Get in Touch</h2>
+                    <div id="contact-success" class="alert alert-success text-center d-none" role="alert">
+                        ✅ Thank you for contacting us!
+                    </div>
+                    <form id="contactForm" onsubmit="event.preventDefault(); document.getElementById('contact-success').classList.remove('d-none'); this.reset();">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-user me-1"></i>Your Name</label>
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-envelope me-1"></i>Your Email</label>
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-comment-dots me-1"></i>Your Message</label>
+                            <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Animation CSS (Animate.css CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %}

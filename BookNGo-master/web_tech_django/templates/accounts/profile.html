@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Profile - BookMyTripz{% endblock %}
+{% block content %}
+<div class="container mb-5">
+    <div class="row">
+        <!-- Profile Sidebar -->
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-lg border-0 text-center p-4">
+                <div class="profile-avatar-large mb-3">
+                    <i class="fas fa-user-circle fa-5x text-primary"></i>
+                </div>
+                <h4 class="mb-1">{{ user.username }}</h4>
+                <p class="text-muted mb-0">Member since {{ user.date_joined|date:"F Y" }}</p>
+                <hr>
+                <div class="profile-stats mb-3">
+                    <div class="stat-item mb-2">
+                        <div class="stat-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <div class="stat-content">
+                            <h5>{{ total_tours }}</h5>
+                            <p class="mb-0">Tours Booked</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-bed"></i></div>
+                        <div class="stat-content">
+                            <h5>{{ total_hotels }}</h5>
+                            <p class="mb-0">Hotels Booked</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <a href="{% url 'blog:order' %}" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fas fa-list"></i> My Tour Bookings
+                    </a>
+                    <a href="{% url 'blog:myHotelOrders' %}" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fas fa-bed"></i> My Hotel Bookings
+                    </a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'blog:base_admin' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-cog"></i> Admin Panel
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- Profile Main Content -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg p-4">
+                <div class="card-body">
+                    <h2 class="fw-bold mb-3 text-primary">Account Details</h2>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item"><strong>Username:</strong> {{ user.username }}</li>
+                        <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+                        <li class="list-group-item"><strong>Joined:</strong> {{ user.date_joined|date:"F d, Y" }}</li>
+                    </ul>
+                    <h4 class="fw-bold mb-3 text-primary">Recent Tour Bookings</h4>
+                    <ul class="list-group list-group-flush mb-4">
+                        {% for order in tour_orders %}
+                        <li class="list-group-item">
+                            <strong>{{ order.tour.name }}</strong> <br>
+                            Date: {{ order.tourDate|date:"M d, Y" }}<br>
+                            Travellers: {{ order.tourTravellers }}<br>
+                            Amount: ₹{{ order.total_price }}
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-muted">No recent tour bookings.</li>
+                        {% endfor %}
+                    </ul>
+                    <h4 class="fw-bold mb-3 text-success">Recent Hotel Bookings</h4>
+                    <ul class="list-group list-group-flush mb-4">
+                        {% for order in hotel_orders %}
+                        <li class="list-group-item">
+                            <strong>{{ order.hotel.name }}</strong> <br>
+                            City: {{ order.hotel.city }}<br>
+                            Date: {{ order.hotelDate|date:"M d, Y" }}<br>
+                            Travellers: {{ order.hotelTravellers }}<br>
+                            Amount: ₹{{ order.total_price }}
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-muted">No recent hotel bookings.</li>
+                        {% endfor %}
+                    </ul>
+                    <h4 class="fw-bold mb-3 text-success">Recent Activity</h4>
+                    <ul class="list-group list-group-flush">
+                        {% for activity in recent_activity %}
+                        <li class="list-group-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>{{ activity }}
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-muted">No recent activity.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Animation CSS (Animate.css CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %} 

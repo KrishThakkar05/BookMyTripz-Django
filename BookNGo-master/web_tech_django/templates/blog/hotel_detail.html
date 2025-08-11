@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Hotel Details{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <img src="{{ hotel.image.url }}" class="card-img-top" alt="{{ hotel.name }}">
+                <div class="card-body">
+                    <h2 class="card-title">{{ hotel.name }}</h2>
+                    <p class="card-text">{{ hotel.description }}</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item"><strong>City:</strong> {{ hotel.city }}</li>
+                        <li class="list-group-item"><strong>Price per person:</strong> ₹{{ hotel.price }}</li>
+                        <li class="list-group-item"><strong>Class:</strong> {{ hotel.hotelClass }}</li>
+                        <li class="list-group-item"><strong>Stars:</strong> {{ hotel.stars }}</li>
+                    </ul>
+                    
+                    <!-- Hotel Booking Form -->
+                    <form method="post" action="{% url 'blog:orderHotel' hotel.id %}">
+                        {% csrf_token %}
+                        <div class="row g-3 align-items-end mb-3">
+                            <div class="col-md-4">
+                                <label for="hotelTravellers" class="form-label fw-bold">Persons</label>
+                                <input type="number" name="hotelTravellers" id="hotelTravellers" value="1" min="1" class="form-control">
+                            </div>
+                            <div class="col-md-5">
+                                <label for="hotelDate" class="form-label fw-bold">Date</label>
+                                <input type="date" name="hotelDate" id="hotelDate" class="form-control" required>
+                            </div>
+                            <div class="col-md-3 d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-bed me-1"></i>Book This Hotel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

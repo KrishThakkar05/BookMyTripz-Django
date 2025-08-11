@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tours - BookMyTripz{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative d-flex align-items-center justify-content-center text-center mb-5" style="min-height: 40vh; background: url('{% static 'blog/img/tours-hero.jpg' %}') center/cover no-repeat;">
+    <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" style="background: rgba(34, 49, 63, 0.55);"></div>
+    <div class="container position-relative z-2 py-5">
+        <h1 class="display-4 fw-bold text-white mb-3 animate__animated animate__fadeInDown">Explore Our Tours</h1>
+        <p class="lead text-white animate__animated animate__fadeInUp">Discover the best destinations and curated experiences across India.</p>
+    </div>
+</section>
+<div class="container">
+    {% if searched_tours %}
+        <div class="tours mb-5">
+            <div class="container">
+                <div class="tours__title title text-center mb-4">Tours that you needed!</div>
+                <div class="row g-4 tours__row justify-content-center">
+                    {% for tour in searched_tours %}
+                        <div class="col-12 col-sm-6 col-md-4 d-flex">
+                            <div class="card flex-fill shadow-lg border-0 tour-card-anim tour-card-custom">
+                                <div class="tours__image position-relative">
+                                    <img src="{{ tour.image.url }}" class="img-fluid rounded-top tour-img-custom" alt="{{ tour.name }}">
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <div class="tours__time text-muted mb-1">{{ tour.duration }} Days</div>
+                                    <div class="tours__title card-title mb-2 fw-bold">{{ tour.name }}</div>
+                                    <a href="{% url 'blog:detail_view' tour.id %}" class="btn btn-gradient mt-auto w-100">View Tour</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% elif tours %}
+        <div class="tours mb-5">
+            <div class="container">
+                <div class="tours__title title text-center mb-4">All Tours</div>
+                <div class="row g-4 tours__row justify-content-center">
+                    {% for tour in tours %}
+                        <div class="col-12 col-sm-6 col-md-4 d-flex">
+                            <div class="card flex-fill shadow-lg border-0 tour-card-anim tour-card-custom">
+                                <div class="tours__image position-relative">
+                                    <img src="{{ tour.image.url }}" class="img-fluid rounded-top tour-img-custom" alt="{{ tour.name }}">
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <div class="tours__time text-muted mb-1">{{ tour.duration }} Days</div>
+                                    <div class="tours__title card-title mb-2 fw-bold">{{ tour.name }}</div>
+                                    <a href="{% url 'blog:detail_view' tour.id %}" class="btn btn-gradient mt-auto w-100">View Tour</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">No tours found. Try searching for a different destination!</div>
+    {% endif %}
+</div>
+<!-- Animation CSS (Animate.css CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %}
+
+<!-- Why Book With Us Section -->
+<section class="why-choose-us container mb-5">
+    <h2 class="text-center mb-4">Why Book With Us?</h2>
+    <ul class="row list-unstyled justify-content-center">
+        <li class="col-md-3 col-6 mb-3"><span style="font-size:1.5em;color:var(--primary-color);">&#9733;</span> Handpicked Tours</li>
+        <li class="col-md-3 col-6 mb-3"><span style="font-size:1.5em;color:var(--success-color);">&#128176;</span> Best Price Guarantee</li>
+        <li class="col-md-3 col-6 mb-3"><span style="font-size:1.5em;color:var(--accent-color);">&#128197;</span> Flexible Booking</li>
+        <li class="col-md-3 col-6 mb-3"><span style="font-size:1.5em;color:var(--danger-color);">&#128222;</span> 24/7 Support</li>
+    </ul>
+</section>
+
+<!-- Popular Destinations Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-4">Popular Destinations</h2>
+    <div class="row justify-content-center g-4">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card flex-fill shadow-lg border-0">
+                <img src="{% static 'blog/img/tours/goa.jpg' %}" class="card-img-top" alt="Goa">
+                <div class="card-body bg-opacity-75">
+                    <h5 class="card-title mb-2">Goa</h5>
+                    <p class="card-text">Beaches, nightlife, and vibrant culture await you in Goa.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card flex-fill shadow-lg border-0">
+                <img src="{% static 'blog/img/tours/kerela.jpg' %}" class="card-img-top" alt="Kerala">
+                <div class="card-body bg-opacity-75">
+                    <h5 class="card-title mb-2">Kerala</h5>
+                    <p class="card-text">Experience the tranquil backwaters and lush greenery of Kerala.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card flex-fill shadow-lg border-0">
+                <img src="{% static 'blog/img/tours/matheran.jpg' %}" class="card-img-top" alt="Matheran">
+                <div class="card-body bg-opacity-75">
+                    <h5 class="card-title mb-2">Matheran</h5>
+                    <p class="card-text">A peaceful hill station with breathtaking views and fresh air.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-4">How It Works</h2>
+    <div class="row justify-content-center text-center">
+        <div class="col-md-3 col-6 mb-4">
+            <div style="font-size:2em;color:var(--primary-color);">&#128269;</div>
+            <div class="fw-bold">1. Search Tours</div>
+            <div class="text-muted">Find your perfect destination from our curated list.</div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+            <div style="font-size:2em;color:var(--success-color);">&#128179;</div>
+            <div class="fw-bold">2. Book Online</div>
+            <div class="text-muted">Reserve your spot easily and securely online.</div>
+        </div>
+        <div class="col-md-3 col-6 mb-4">
+            <div style="font-size:2em;color:var(--accent-color);">&#128188;</div>
+            <div class="fw-bold">3. Pack & Go</div>
+            <div class="text-muted">Get ready for your adventure and enjoy your trip!</div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-4">What Our Customers Say</h2>
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4 col-12">
+            <div class="card p-3 h-100">
+                <div class="mb-2" style="font-size:2em;color:var(--accent-color);">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+                <blockquote class="blockquote mb-0">
+                    <p>"The booking process was so easy and the tour was unforgettable! Highly recommend BookMyTripz."</p>
+                    <footer class="blockquote-footer mt-2">Priya S., Mumbai</footer>
+                </blockquote>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+            <div class="card p-3 h-100">
+                <div class="mb-2" style="font-size:2em;color:var(--accent-color);">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+                <blockquote class="blockquote mb-0">
+                    <p>"Amazing destinations and great support. I loved every moment of my Kerala trip!"</p>
+                    <footer class="blockquote-footer mt-2">Rahul K., Delhi</footer>
+                </blockquote>
+            </div>
+        </div>
+        <div class="col-md-4 col-12">
+            <div class="card p-3 h-100">
+                <div class="mb-2" style="font-size:2em;color:var(--accent-color);">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+                <blockquote class="blockquote mb-0">
+                    <p>"Best prices and wonderful service. Will book again for sure!"</p>
+                    <footer class="blockquote-footer mt-2">Anjali T., Bangalore</footer>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Tour Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-4">Featured Tour</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card flex-fill shadow-lg border-0 p-3" style="background: #f8f9fa;">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-5">
+                        <img src="{% static 'blog/img/tours/kerela.jpg' %}" class="img-fluid rounded" alt="Kerala Backwaters">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body">
+                            <h3 class="card-title mb-2">Kerala Backwaters</h3>
+                            <p class="card-text">Experience the tranquil beauty of Kerala's backwaters with houseboat stays, lush landscapes, and authentic cuisine. Perfect for families and couples!</p>
+                            <div class="mb-2"><strong>Duration:</strong> 7 Days</div>
+                            <div class="mb-2"><strong>Price:</strong> ₹15,000</div>
+                            <a href="#" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call-to-Action Banner -->
+<section class="container mb-5">
+    <div style="background: linear-gradient(90deg, var(--primary-color) 60%, var(--accent-color) 100%); border-radius: 18px; padding: 32px 24px; text-align: center; color: #fff; box-shadow: 0 2px 12px rgba(79,140,255,0.07);">
+        <h2 class="mb-2">Ready for Your Next Adventure?</h2>
+        <p class="mb-3">Book your dream tour with BookMyTripz and make memories that last a lifetime.</p>
+        <a href="/contact/" class="btn btn-outline-light" style="font-weight:600;">Contact Us</a>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="container mb-5">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="faq-list">
+                <div class="mb-3"><strong>Q: How do I book a tour?</strong><br>A: Simply browse our tours, click "View Tour," and follow the booking instructions.</div>
+                <div class="mb-3"><strong>Q: Can I cancel or reschedule?</strong><br>A: Yes, most tours offer flexible booking options. Check the tour details or contact us for help.</div>
+                <div class="mb-3"><strong>Q: Are there group discounts?</strong><br>A: Yes! Contact our support team for special group rates and offers.</div>
+                <div class="mb-3"><strong>Q: What payment methods are accepted?</strong><br>A: We accept all major credit/debit cards and UPI payments.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Support Info Section -->
+<section class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); padding: 24px;">
+                <h4 class="mb-2" style="color: var(--primary-dark);">Need Help?</h4>
+                <p class="mb-1">Our support team is here for you 24/7.</p>
+                <div><strong>Email:</strong> <a href="mailto:support@bookmytripz.com">support@bookmytripz.com</a></div>
+                <div><strong>Phone:</strong> <a href="tel:+911234567890">+91 12345 67890</a></div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,259 @@
+/* --- Custom Styles for BookMyTripz Modern Travel Theme --- */
+:root {
+    --primary-color: #4f8cff;
+    --primary-dark: #1b3c73;
+    --secondary-color: #00b894;
+    --accent-color: #fdcb6e;
+    --success-color: #00b894;
+    --danger-color: #e17055;
+    --info-color: #74b9ff;
+    --light-color: #f8f9fa;
+    --dark-color: #2d3436;
+    --border-color: #dfe6e9;
+}
+body {
+    font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+    background: #f7f9fb;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+.display-4, .display-3, .display-5 {
+    font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+.hero-section {
+    min-height: 60vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero-overlay {
+    background: rgba(34, 49, 63, 0.55);
+    z-index: 1;
+}
+.hero-section .container {
+    z-index: 2;
+    position: relative;
+}
+.btn-primary, .btn-outline-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.btn-primary:hover, .btn-outline-primary:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(27,60,115,0.13);
+    transform: translateY(-2px) scale(1.03);
+}
+.btn-outline-success {
+    border: 2px solid var(--success-color);
+    color: var(--success-color);
+    background: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-outline-success:hover {
+    background: var(--success-color);
+    color: #fff;
+}
+.btn-outline-info {
+    border: 2px solid var(--info-color);
+    color: var(--info-color);
+    background: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-outline-info:hover {
+    background: var(--info-color);
+    color: #fff;
+}
+.card {
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(79,140,255,0.07);
+    border: none;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.3s, transform 0.2s;
+    position: relative;
+}
+.card:hover {
+    box-shadow: 0 8px 32px rgba(27,60,115,0.18);
+    transform: translateY(-6px) scale(1.03);
+    z-index: 2;
+}
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+.card-body.bg-opacity-75 {
+    background: rgba(255,255,255,0.85) !important;
+    backdrop-filter: blur(2px);
+}
+.footer {
+    background: linear-gradient(135deg, var(--dark-color) 0%, #636e72 100%);
+    color: white;
+    padding: 32px 0 16px 0;
+    margin-top: 60px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+}
+.footer .footer-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.footer .footer-logo i {
+    margin-right: 8px;
+}
+.footer .footer-social a {
+    color: #fff;
+    margin: 0 8px;
+    font-size: 1.3rem;
+    transition: color 0.2s;
+}
+.footer .footer-social a:hover {
+    color: var(--accent-color);
+}
+.footer .footer-quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    color: #fdcb6e;
+}
+.footer .footer-bottom {
+    font-size: 0.95rem;
+    color: #b2bec3;
+    margin-top: 18px;
+}
+/* Testimonials/Why Choose Us */
+.why-choose-us {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(79,140,255,0.07);
+    padding: 32px 24px;
+    margin-bottom: 32px;
+}
+.why-choose-us h2 {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+.why-choose-us ul {
+    padding-left: 0;
+}
+.why-choose-us li {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+.why-choose-us i {
+    margin-right: 8px;
+}
+/* Animate.css override for z-index */
+.animate__animated {
+    z-index: 2;
+}
+/* Responsive Tweaks */
+@media (max-width: 900px) {
+    .card-img-top {
+        height: 160px;
+    }
+    .footer .footer-logo {
+        font-size: 1.1rem;
+    }
+}
+@media (max-width: 600px) {
+    .container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .hero-section {
+        min-height: 40vh;
+    }
+    .card-img-top {
+        height: 120px;
+    }
+    .footer {
+        padding: 18px 0 8px 0;
+    }
+}
+.tour-card-custom {
+    min-height: 420px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+    border-radius: 18px;
+    padding-bottom: 12px;
+    transition: box-shadow 0.3s, transform 0.2s;
+}
+.tour-card-custom:hover {
+    box-shadow: 0 12px 36px rgba(27,60,115,0.18);
+    transform: translateY(-8px) scale(1.04);
+}
+.tour-img-custom {
+    height: 260px;
+    object-fit: cover;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    width: 100%;
+}
+@media (max-width: 900px) {
+    .tour-img-custom {
+        height: 180px;
+    }
+}
+@media (max-width: 600px) {
+    .tour-img-custom {
+        height: 120px;
+    }
+    .tour-card-custom {
+        min-height: 320px;
+    }
+}
+.hotel-card-custom {
+    min-height: 420px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+    border-radius: 18px;
+    padding-bottom: 12px;
+    transition: box-shadow 0.3s, transform 0.2s;
+}
+.hotel-card-custom:hover {
+    box-shadow: 0 12px 36px rgba(27,60,115,0.18);
+    transform: translateY(-8px) scale(1.04);
+}
+.hotel-img-custom {
+    height: 260px;
+    object-fit: cover;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    width: 100%;
+}
+@media (max-width: 900px) {
+    .hotel-img-custom {
+        height: 180px;
+    }
+}
+@media (max-width: 600px) {
+    .hotel-img-custom {
+        height: 120px;
+    }
+    .hotel-card-custom {
+        min-height: 320px;
+    }
+} 
